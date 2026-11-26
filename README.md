@@ -6,6 +6,8 @@
 
 [Скриншоты и описание дизайн-системы →](DESIGN.md)
 
+**[Скачать готовые файлы (.exe, .AppImage, .deb, .rpm, Arch, .tar.gz) →](https://github.com/enot06164-crypto/yandex-music-downloader-v2/releases/latest)**
+
 ## Установка
 
 1. Клонируйте репозиторий и перейдите в каталог проекта:
