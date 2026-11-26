@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+dist-onefile/
+dist-windows/
+
+# Packaging artifacts
+*.AppImage
+*.deb
+*.rpm
+*.pkg.tar.*
+*.tar.gz
+*.zip
+
+# Local caches / editor
+.DS_Store
+*.log
+.idea/
+.vscode/

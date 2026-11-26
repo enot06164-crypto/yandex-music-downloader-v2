@@ -1,0 +1,94 @@
+name: build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    name: Linux packages
+    runs-on: ubuntu-24.04
+    env:
+      APPIMAGE_EXTRACT_AND_RUN: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm squashfs-tools
+          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage -O "$RUNNER_TEMP/appimagetool"
+          chmod +x "$RUNNER_TEMP/appimagetool"
+          sudo mv "$RUNNER_TEMP/appimagetool" /usr/local/bin/appimagetool
+
+      - name: Install project
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Build runnable Linux artifacts
+        run: bash packaging/linux/build.sh all
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ymdownloader-linux-x86_64
+          if-no-files-found: warn
+          path: |
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.rpm
+            dist/*.tar.gz
+            dist/*portable
+            dist/*.pkg.tar.zst
+
+  windows:
+    name: Windows exe and installer
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --no-progress -y
+
+      - name: Build Windows artifacts
+        shell: pwsh
+        run: packaging/windows/build.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ymdownloader-windows-x64
+          if-no-files-found: warn
+          path: |
+            dist-windows/*.exe
+            dist-windows/*.zip
+
+  release:
+    name: Attach artifacts to release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [linux, windows]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*

@@ -1,0 +1,30 @@
+# Maintainer: YM Downloader Team
+pkgname=ymdownloader-bin
+pkgver=1.1.0
+pkgrel=1
+pkgdesc="Yandex Music downloader and local archive"
+arch=('x86_64')
+url="https://github.com/"
+license=('custom')
+depends=('glibc' 'libglvnd' 'libxkbcommon' 'fontconfig' 'dbus' 'libxcb'
+         'xcb-util-cursor' 'xcb-util-wm' 'xcb-util-image' 'xcb-util-keysyms'
+         'xcb-util-renderutil' 'libxrender' 'libxi' 'libsm')
+provides=('ymdownloader')
+conflicts=('ymdownloader')
+options=('!strip')
+source=()
+sha256sums=()
+
+package() {
+    install -d "$pkgdir/opt" "$pkgdir/usr/bin" "$pkgdir/usr/share/applications"
+    install -d "$pkgdir/usr/share/icons/hicolor/256x256/apps"
+    install -d "$pkgdir/usr/share/icons/hicolor/512x512/apps"
+    install -d "$pkgdir/usr/share/doc/ymdownloader"
+    cp -a "$startdir/../../../dist/ymdownloader" "$pkgdir/opt/ymdownloader"
+    ln -s /opt/ymdownloader/ymdownloader "$pkgdir/usr/bin/ymdownloader"
+    install -Dm644 "$startdir/../../common/ymdownloader.desktop" "$pkgdir/usr/share/applications/ymdownloader.desktop"
+    install -Dm644 "$startdir/../../../ymdownloader/assets/icon-256.png" "$pkgdir/usr/share/icons/hicolor/256x256/apps/ymdownloader.png"
+    install -Dm644 "$startdir/../../../ymdownloader/assets/icon-512.png" "$pkgdir/usr/share/icons/hicolor/512x512/apps/ymdownloader.png"
+    install -Dm644 "$startdir/../../../README.md" "$pkgdir/usr/share/doc/ymdownloader/README.md"
+    install -Dm644 "$startdir/../../../DESIGN.md" "$pkgdir/usr/share/doc/ymdownloader/DESIGN.md"
+}

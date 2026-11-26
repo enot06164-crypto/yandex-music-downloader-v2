@@ -1,0 +1,34 @@
+app-id: org.ymdownloader.YMDownloader
+runtime: org.freedesktop.Platform
+runtime-version: "24.08"
+sdk: org.freedesktop.Sdk
+command: ymdownloader
+separate-locales: false
+finish-args:
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --filesystem=xdg-music
+
+modules:
+  - name: ymdownloader
+    buildsystem: simple
+    sources:
+      - type: dir
+        path: ../../../dist/ymdownloader
+        dest: ymdownloader-app
+      - type: file
+        path: ../../common/ymdownloader.desktop
+      - type: file
+        path: ../../../ymdownloader/assets/icon-256.png
+      - type: file
+        path: ../../../ymdownloader/assets/icon-512.png
+    build-commands:
+      - mkdir -p /app/ymdownloader
+      - cp -a ymdownloader-app/. /app/ymdownloader/
+      - install -Dm644 ymdownloader.desktop /app/share/applications/org.ymdownloader.YMDownloader.desktop
+      - sed -i 's/^Icon=.*/Icon=org.ymdownloader.YMDownloader/' /app/share/applications/org.ymdownloader.YMDownloader.desktop
+      - install -Dm644 icon-256.png /app/share/icons/hicolor/256x256/apps/org.ymdownloader.YMDownloader.png
+      - install -Dm644 icon-512.png /app/share/icons/hicolor/512x512/apps/org.ymdownloader.YMDownloader.png
+      - ln -s /app/ymdownloader/ymdownloader /app/bin/ymdownloader

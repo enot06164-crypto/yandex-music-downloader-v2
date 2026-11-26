@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=YM Downloader
+GenericName=Yandex Music Downloader
+Comment=Yandex Music downloader and local archive
+Exec=ymdownloader
+Icon=ymdownloader
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=yandex;music;download;flac;mp3;archive;
+StartupNotify=true
